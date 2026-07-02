@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0d11;
+  --color-panel: #10151b;
+  --color-panel-2: #161c24;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-lime: #c9f73a;
+  --color-coin: #ffc53d;
+  --color-live: #ff3b4e;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: #e8ecef;
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(201, 247, 58, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 0% 10%, rgba(63, 185, 255, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #0a0d11;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.dot-live {
+  animation: pulse-live 1.4s ease-in-out infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+
+.text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
